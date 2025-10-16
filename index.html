@@ -129,6 +129,16 @@
             border-radius: 8px;
             margin-bottom: 20px;
             display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            min-width: 300px;
+            max-width: 500px;
+            text-align: center;
+            font-size: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
         }
 
         .message.success {
@@ -673,6 +683,15 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
+            // Validate email format
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                showMessage('❌ Please enter a valid email address', 'error');
+                return;
+            }
+
             // Get selected languages
             const languages = [];
             document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
@@ -689,7 +708,6 @@
             const dobDate = new Date(dobInput);
             const formattedDob = `${dobDate.getMonth() + 1}/${dobDate.getDate()}/${dobDate.getFullYear()}`;
 
-            const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
             try {
@@ -713,6 +731,8 @@
                     profileCompleted: true,
                     username: document.getElementById('username').value
                 };
+
+
 
                 // Save user data to database
                 await set(ref(database, 'users/' + userId), userData);
