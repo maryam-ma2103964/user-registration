@@ -714,8 +714,6 @@
                     username: document.getElementById('username').value
                 };
 
-
-
                 // Save user data to database
                 await set(ref(database, 'users/' + userId), userData);
 
