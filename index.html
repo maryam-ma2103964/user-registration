@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .password-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 User Registration</h1>
+        
+        <div id="message" class="message"></div>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label>First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Username <span class="required">*</span></label>
+                <input type="text" id="username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email <span class="required">*</span></label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password <span class="required">*</span></label>
+                <input type="password" id="password" required minlength="6">
+                <div class="password-hint">Minimum 6 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label>Phone <span class="required">*</span></label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth <span class="required">*</span></label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender <span class="required">*</span></label>
+                <select id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Nationality <span class="required">*</span></label>
+                <select id="nationality" required>
+                    <option value="">Select Nationality</option>
+                    <option value="Afghanistan">Afghanistan</option>
+                    <option value="Albania">Albania</option>
+                    <option value="Algeria">Algeria</option>
+                    <option value="Argentina">Argentina</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Austria">Austria</option>
+                    <option value="Bahrain">Bahrain</option>
+                    <option value="Bangladesh">Bangladesh</option>
+                    <option value="Belgium">Belgium</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Chile">Chile</option>
+                    <option value="China">China</option>
+                    <option value="Colombia">Colombia</option>
+                    <option value="Denmark">Denmark</option>
+                    <option value="Egypt">Egypt</option>
+                    <option value="Ethiopia">Ethiopia</option>
+                    <option value="Finland">Finland</option>
+                    <option value="France">France</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Greece">Greece</option>
+                    <option value="India">India</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Iran">Iran</option>
+                    <option value="Iraq">Iraq</option>
+                    <option value="Ireland">Ireland</option>
+                    <option value="Italy">Italy</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Jordan">Jordan</option>
+                    <option value="Kenya">Kenya</option>
+                    <option value="Kuwait">Kuwait</option>
+                    <option value="Lebanon">Lebanon</option>
+                    <option value="Libya">Libya</option>
+                    <option value="Malaysia">Malaysia</option>
+                    <option value="Mexico">Mexico</option>
+                    <option value="Morocco">Morocco</option>
+                    <option value="Netherlands">Netherlands</option>
+                    <option value="New Zealand">New Zealand</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="Norway">Norway</option>
+                    <option value="Oman">Oman</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Palestine">Palestine</option>
+                    <option value="Philippines">Philippines</option>
+                    <option value="Poland">Poland</option>
+                    <option value="Portugal">Portugal</option>
+                    <option value="Qatar">Qatar</option>
+                    <option value="Russia">Russia</option>
+                    <option value="Saudi Arabia">Saudi Arabia</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="Somalia">Somalia</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="South Korea">South Korea</option>
+                    <option value="Spain">Spain</option>
+                    <option value="Sudan">Sudan</option>
+                    <option value="Sweden">Sweden</option>
+                    <option value="Switzerland">Switzerland</option>
+                    <option value="Syria">Syria</option>
+                    <option value="Thailand">Thailand</option>
+                    <option value="Tunisia">Tunisia</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="UAE">United Arab Emirates</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="USA">United States</option>
+                    <option value="Yemen">Yemen</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Languages <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_afrikaans" value="Afrikaans">
+                        <label for="lang_afrikaans">Afrikaans</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_albanian" value="Albanian">
+                        <label for="lang_albanian">Albanian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_amharic" value="Amharic">
+                        <label for="lang_amharic">Amharic</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_arabic" value="Arabic">
+                        <label for="lang_arabic">Arabic</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_armenian" value="Armenian">
+                        <label for="lang_armenian">Armenian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_azerbaijani" value="Azerbaijani">
+                        <label for="lang_azerbaijani">Azerbaijani</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_basque" value="Basque">
+                        <label for="lang_basque">Basque</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_belarusian" value="Belarusian">
+                        <label for="lang_belarusian">Belarusian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_bengali" value="Bengali">
+                        <label for="lang_bengali">Bengali</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_bosnian" value="Bosnian">
+                        <label for="lang_bosnian">Bosnian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_bulgarian" value="Bulgarian">
+                        <label for="lang_bulgarian">Bulgarian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_burmese" value="Burmese">
+                        <label for="lang_burmese">Burmese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_catalan" value="Catalan">
+                        <label for="lang_catalan">Catalan</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_chinese" value="Chinese">
+                        <label for="lang_chinese">Chinese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_croatian" value="Croatian">
+                        <label for="lang_croatian">Croatian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_czech" value="Czech">
+                        <label for="lang_czech">Czech</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_danish" value="Danish">
+                        <label for="lang_danish">Danish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_dutch" value="Dutch">
+                        <label for="lang_dutch">Dutch</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_english" value="English">
+                        <label for="lang_english">English</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_estonian" value="Estonian">
+                        <label for="lang_estonian">Estonian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_filipino" value="Filipino">
+                        <label for="lang_filipino">Filipino</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_finnish" value="Finnish">
+                        <label for="lang_finnish">Finnish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_french" value="French">
+                        <label for="lang_french">French</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_georgian" value="Georgian">
+                        <label for="lang_georgian">Georgian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_german" value="German">
+                        <label for="lang_german">German</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_greek" value="Greek">
+                        <label for="lang_greek">Greek</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_gujarati" value="Gujarati">
+                        <label for="lang_gujarati">Gujarati</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_haitian" value="Haitian Creole">
+                        <label for="lang_haitian">Haitian Creole</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_hausa" value="Hausa">
+                        <label for="lang_hausa">Hausa</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_hebrew" value="Hebrew">
+                        <label for="lang_hebrew">Hebrew</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_hindi" value="Hindi">
+                        <label for="lang_hindi">Hindi</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_hungarian" value="Hungarian">
+                        <label for="lang_hungarian">Hungarian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_icelandic" value="Icelandic">
+                        <label for="lang_icelandic">Icelandic</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_igbo" value="Igbo">
+                        <label for="lang_igbo">Igbo</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_indonesian" value="Indonesian">
+                        <label for="lang_indonesian">Indonesian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_irish" value="Irish">
+                        <label for="lang_irish">Irish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_italian" value="Italian">
+                        <label for="lang_italian">Italian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_japanese" value="Japanese">
+                        <label for="lang_japanese">Japanese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_javanese" value="Javanese">
+                        <label for="lang_javanese">Javanese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_kannada" value="Kannada">
+                        <label for="lang_kannada">Kannada</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_kazakh" value="Kazakh">
+                        <label for="lang_kazakh">Kazakh</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_khmer" value="Khmer">
+                        <label for="lang_khmer">Khmer</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_korean" value="Korean">
+                        <label for="lang_korean">Korean</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_kurdish" value="Kurdish">
+                        <label for="lang_kurdish">Kurdish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_lao" value="Lao">
+                        <label for="lang_lao">Lao</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_latvian" value="Latvian">
+                        <label for="lang_latvian">Latvian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_lithuanian" value="Lithuanian">
+                        <label for="lang_lithuanian">Lithuanian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_macedonian" value="Macedonian">
+                        <label for="lang_macedonian">Macedonian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_malagasy" value="Malagasy">
+                        <label for="lang_malagasy">Malagasy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_malay" value="Malay">
+                        <label for="lang_malay">Malay</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_malayalam" value="Malayalam">
+                        <label for="lang_malayalam">Malayalam</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_maltese" value="Maltese">
+                        <label for="lang_maltese">Maltese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_maori" value="Maori">
+                        <label for="lang_maori">Maori</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_marathi" value="Marathi">
+                        <label for="lang_marathi">Marathi</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_mongolian" value="Mongolian">
+                        <label for="lang_mongolian">Mongolian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_nepali" value="Nepali">
+                        <label for="lang_nepali">Nepali</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_norwegian" value="Norwegian">
+                        <label for="lang_norwegian">Norwegian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_pashto" value="Pashto">
+                        <label for="lang_pashto">Pashto</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_persian" value="Persian">
+                        <label for="lang_persian">Persian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_polish" value="Polish">
+                        <label for="lang_polish">Polish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_portuguese" value="Portuguese">
+                        <label for="lang_portuguese">Portuguese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_punjabi" value="Punjabi">
+                        <label for="lang_punjabi">Punjabi</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_romanian" value="Romanian">
+                        <label for="lang_romanian">Romanian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_russian" value="Russian">
+                        <label for="lang_russian">Russian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_samoan" value="Samoan">
+                        <label for="lang_samoan">Samoan</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_serbian" value="Serbian">
+                        <label for="lang_serbian">Serbian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_sinhala" value="Sinhala">
+                        <label for="lang_sinhala">Sinhala</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_slovak" value="Slovak">
+                        <label for="lang_slovak">Slovak</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_slovenian" value="Slovenian">
+                        <label for="lang_slovenian">Slovenian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_somali" value="Somali">
+                        <label for="lang_somali">Somali</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_spanish" value="Spanish">
+                        <label for="lang_spanish">Spanish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_sundanese" value="Sundanese">
+                        <label for="lang_sundanese">Sundanese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_swahili" value="Swahili">
+                        <label for="lang_swahili">Swahili</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_swedish" value="Swedish">
+                        <label for="lang_swedish">Swedish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_tamil" value="Tamil">
+                        <label for="lang_tamil">Tamil</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_telugu" value="Telugu">
+                        <label for="lang_telugu">Telugu</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_thai" value="Thai">
+                        <label for="lang_thai">Thai</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_turkish" value="Turkish">
+                        <label for="lang_turkish">Turkish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_ukrainian" value="Ukrainian">
+                        <label for="lang_ukrainian">Ukrainian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_urdu" value="Urdu">
+                        <label for="lang_urdu">Urdu</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_uzbek" value="Uzbek">
+                        <label for="lang_uzbek">Uzbek</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_vietnamese" value="Vietnamese">
+                        <label for="lang_vietnamese">Vietnamese</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_welsh" value="Welsh">
+                        <label for="lang_welsh">Welsh</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_xhosa" value="Xhosa">
+                        <label for="lang_xhosa">Xhosa</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_yiddish" value="Yiddish">
+                        <label for="lang_yiddish">Yiddish</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_yoruba" value="Yoruba">
+                        <label for="lang_yoruba">Yoruba</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="lang_zulu" value="Zulu">
+                        <label for="lang_zulu">Zulu</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Register User</button>
+        </form>
+    </div>
+
+    <script type="module">
+        // Import Firebase
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // TODO: Replace with your Firebase config
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            databaseURL: "YOUR_DATABASE_URL",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        const form = document.getElementById('registrationForm');
+        const messageDiv = document.getElementById('message');
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get selected languages
+            const languages = [];
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                languages.push(checkbox.value);
+            });
+
+            if (languages.length === 0) {
+                showMessage('Please select at least one language', 'error');
+                return;
+            }
+
+            // Format date of birth to match your format (M/D/YYYY)
+            const dobInput = document.getElementById('dob').value;
+            const dobDate = new Date(dobInput);
+            const formattedDob = `${dobDate.getMonth() + 1}/${dobDate.getDate()}/${dobDate.getFullYear()}`;
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                // Create user with Firebase Authentication
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const userId = userCredential.user.uid;
+
+                // Create user object (password is NOT included here)
+                const userData = {
+                    accountActive: true,
+                    createdAt: Date.now(),
+                    dob: formattedDob,
+                    email: email,
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    gender: document.getElementById('gender').value,
+                    languages: languages,
+                    lastUpdated: Date.now(),
+                    nationality: document.getElementById('nationality').value,
+                    phone: document.getElementById('phone').value,
+                    profileCompleted: true,
+                    username: document.getElementById('username').value
+                };
+
+
+
+                // Save user data to database
+                await set(ref(database, 'users/' + userId), userData);
+
+                showMessage('✅ User registered successfully!', 'success');
+                form.reset();
+            } catch (error) {
+                console.error('Error registering user:', error);
+                let errorMessage = 'Error registering user: ';
+                
+                switch(error.code) {
+                    case 'auth/email-already-in-use':
+                        errorMessage += 'This email is already registered';
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage += 'Invalid email address';
+                        break;
+                    case 'auth/weak-password':
+                        errorMessage += 'Password is too weak';
+                        break;
+                    default:
+                        errorMessage += error.message;
+                }
+                
+                showMessage('❌ ' + errorMessage, 'error');
+            }
+        });
+    </script>
+</body>
+</html>
